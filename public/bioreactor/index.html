@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI7 Digital Bioreactor - Control Center MVP</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="/bioreactor/styles.css">
+</head>
+<body>
+
+    <!-- ================================================================= -->
+    <!-- HEADER BAR -->
+    <!-- ================================================================= -->
+    <header class="main-header">
+        <div class="header-logo">
+            <i class="fa-solid fa-dna logo-icon"></i>
+            <div class="logo-text">
+                <h1>AI7</h1>
+                <span>DIGITAL BIOREACTOR</span>
+            </div>
+        </div>
+        
+        <div class="connection-status-container">
+            <div id="connection-badge" class="connection-badge offline">
+                <span class="pulse-dot"></span>
+                <span id="connection-text">Sandbox Mode (Offline)</span>
+            </div>
+        </div>
+
+        <nav class="header-nav">
+            <button class="nav-tab active" data-tab="control-room"><i class="fa-solid fa-sliders"></i> Control Room</button>
+            <button class="nav-tab" data-tab="safety-shield"><i class="fa-solid fa-shield-halved"></i> Safety Shield</button>
+            <button class="nav-tab" data-tab="dataset-analyst"><i class="fa-solid fa-chart-line"></i> Dataset Analyst</button>
+            <button class="nav-tab" data-tab="diagnostics"><i class="fa-solid fa-microchip"></i> Diagnostics</button>
+            <button class="nav-tab" data-tab="copilot"><i class="fa-solid fa-brain"></i> Gemini Copilot</button>
+        </nav>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- MAIN WORKSPACE -->
+    <!-- ================================================================= -->
+    <main class="workspace-container">
+        
+        <!-- ============================================================= -->
+        <!-- TAB 1: CONTROL ROOM -->
+        <!-- ============================================================= -->
+        <section id="tab-control-room" class="tab-content active">
+            <div class="control-room-grid">
+                
+                <!-- Left Column: Bioreactor Vessel Graphic & Telemetry -->
+                <div class="vessel-column card-glass">
+                    <h3 class="card-title"><i class="fa-solid fa-flask-vial"></i> Live Bioreactor Vessel</h3>
+                    
+                    <div class="vessel-outer">
+                        <div id="vessel-heating-jacket" class="heating-jacket cooling">
+                            <!-- Floating bubbles inside tank -->
+                            <div class="bubble-container" id="bubble-container"></div>
+                            
+                            <!-- Rotating Impeller shaft and blades -->
+                            <div class="impeller-shaft"></div>
+                            <div class="impeller-blades" id="vessel-impeller"></div>
+                            
+                            <!-- Sensor probes -->
+                            <div class="sensor-probe probe-ph"></div>
+                            <div class="sensor-probe probe-temp"></div>
+                            <div class="sensor-probe probe-DO"></div>
+                            
+                            <!-- Fluid label -->
+                            <div class="fluid-overlay" id="vessel-fluid">
+                                <span class="phase-indicator" id="phase-badge">Growth Phase</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Core Telemetry Panel -->
+                    <div class="telemetry-panel">
+                        <div class="telemetry-item">
+                            <span class="tel-label">Biomass (X)</span>
+                            <span class="tel-val" id="tel-X">0.50 <small>g/L</small></span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="tel-label">Glucose (S)</span>
+                            <span class="tel-val" id="tel-S">5.00 <small>g/L</small></span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="tel-label">Product (P)</span>
+                            <span class="tel-val text-neon-green" id="tel-P">0.000 <small>g/L</small></span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="tel-label">Dissolved O₂</span>
+                            <span class="tel-val" id="tel-DO">50.0 <small>%</small></span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="tel-label">pH Level</span>
+                            <span class="tel-val" id="tel-pH">7.00</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <span class="tel-label">Temperature</span>
+                            <span class="tel-val" id="tel-T">37.0 <small>°C</small></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Center/Right Column: Charts & Interactive Controllers -->
+                <div class="control-column">
+                    
+                    <!-- Top Section: Autopilot and Sim Controls -->
+                    <div class="card-glass panel-top-controls">
+                        <div class="autopilot-selector">
+                            <span class="selector-label">Control Mode:</span>
+                            <div class="btn-group">
+                                <button class="btn-toggle active" data-mode="manual"><i class="fa-solid fa-hand-pointer"></i> Manual</button>
+                                <button class="btn-toggle" data-mode="pid"><i class="fa-solid fa-cogs"></i> PID Autopilot</button>
+                                <button class="btn-toggle" data-mode="ai"><i class="fa-solid fa-brain"></i> AI Autopilot</button>
+                            </div>
+                        </div>
+                        
+                        <div class="sim-speed-controller">
+                            <button id="btn-reset" class="btn-icon btn-danger"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                            <button id="btn-step" class="btn-icon"><i class="fa-solid fa-forward-step"></i> Step</button>
+                            <button id="btn-play" class="btn-icon btn-success"><i class="fa-solid fa-play"></i> Run Sim</button>
+                            <select id="sim-speed-select" class="speed-dropdown">
+                                <option value="1000">1s = 1h (Normal)</option>
+                                <option value="500">500ms = 1h (Fast)</option>
+                                <option value="200">200ms = 1h (Sprint)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive Sliders / Action Adjustment Panel -->
+                    <div class="card-glass panel-sliders" id="panel-sliders-container">
+                        <h3 class="card-title"><i class="fa-solid fa-sliders"></i> Process Control Actuators</h3>
+                        <div class="sliders-grid">
+                            
+                            <!-- Glucose Feed Rate Slider -->
+                            <div class="slider-wrapper">
+                                <div class="slider-header">
+                                    <span class="slider-title"><i class="fa-solid fa-droplet text-blue"></i> Glucose Feed</span>
+                                    <span class="slider-val-badge" id="badge-feed">0.20 <small>g/L/h</small></span>
+                                </div>
+                                <div class="slider-body">
+                                    <button class="slider-btn step-down" data-target="feed_rate">-</button>
+                                    <input type="range" class="control-slider" id="slider-feed_rate" min="0.0" max="1.5" step="0.05" value="0.20">
+                                    <button class="slider-btn step-up" data-target="feed_rate">+</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Airflow (vvm) Slider -->
+                            <div class="slider-wrapper">
+                                <div class="slider-header">
+                                    <span class="slider-title"><i class="fa-solid fa-wind text-cyan"></i> Airflow (vvm)</span>
+                                    <span class="slider-val-badge" id="badge-airflow">1.00 <small>vvm</small></span>
+                                </div>
+                                <div class="slider-body">
+                                    <button class="slider-btn step-down" data-target="airflow">-</button>
+                                    <input type="range" class="control-slider" id="slider-airflow" min="0.5" max="2.0" step="0.05" value="1.00">
+                                    <button class="slider-btn step-up" data-target="airflow">+</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Agitation (RPM) Slider -->
+                            <div class="slider-wrapper">
+                                <div class="slider-header">
+                                    <span class="slider-title"><i class="fa-solid fa-circle-notch text-orange"></i> Agitation (RPM)</span>
+                                    <span class="slider-val-badge" id="badge-agitation">200 <small>RPM</small></span>
+                                </div>
+                                <div class="slider-body">
+                                    <button class="slider-btn step-down" data-target="agitation">-</button>
+                                    <input type="range" class="control-slider" id="slider-agitation" min="100" max="400" step="5" value="200">
+                                    <button class="slider-btn step-up" data-target="agitation">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Temperature (°C) Slider -->
+                            <div class="slider-wrapper">
+                                <div class="slider-header">
+                                    <span class="slider-title"><i class="fa-solid fa-temperature-half text-red"></i> Temperature (°C)</span>
+                                    <span class="slider-val-badge" id="badge-temperature">37.0 <small>°C</small></span>
+                                </div>
+                                <div class="slider-body">
+                                    <button class="slider-btn step-down" data-target="temperature">-</button>
+                                    <input type="range" class="control-slider" id="slider-temperature" min="35.0" max="39.0" step="0.1" value="37.0">
+                                    <button class="slider-btn step-up" data-target="temperature">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Base Addition Slider -->
+                            <div class="slider-wrapper">
+                                <div class="slider-header">
+                                    <span class="slider-title"><i class="fa-solid fa-flask text-green"></i> Base Add. (pH Delta)</span>
+                                    <span class="slider-val-badge" id="badge-base">0.00 <small>pH/h</small></span>
+                                </div>
+                                <div class="slider-body">
+                                    <button class="slider-btn step-down" data-target="base_addition">-</button>
+                                    <input type="range" class="control-slider" id="slider-base_addition" min="-0.1" max="0.1" step="0.01" value="0.00">
+                                    <button class="slider-btn step-up" data-target="base_addition">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Live Graphs Section -->
+                    <div class="card-glass panel-charts">
+                        <div class="chart-header">
+                            <h3 class="card-title"><i class="fa-solid fa-chart-area"></i> Real-Time Process Trends</h3>
+                            <div class="chart-legend">
+                                <span class="legend-item"><span class="legend-color biomass"></span> Biomass (X)</span>
+                                <span class="legend-item"><span class="legend-color product"></span> Product (P)</span>
+                                <span class="legend-item"><span class="legend-color glucose"></span> Glucose (S)</span>
+                                <span class="legend-item"><span class="legend-color DO"></span> DO (%)</span>
+                            </div>
+                        </div>
+                        <div class="chart-body">
+                            <!-- Custom Canvas Plotter -->
+                            <canvas id="live-trend-chart" width="800" height="240"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 2: SAFETY SHIELD CONSOLE -->
+        <!-- ============================================================= -->
+        <section id="tab-safety-shield" class="tab-content">
+            <div class="safety-grid">
+                
+                <!-- Left: Status panel & Sensors Gauge -->
+                <div class="safety-status-column">
+                    <div class="card-glass shield-status-card" id="shield-status-card">
+                        <div class="card-title-centered"><i class="fa-solid fa-shield-halved"></i> Active Safety Shield</div>
+                        <div class="status-indicator-large text-glow-green" id="shield-status-indicator">
+                            <i class="fa-solid fa-circle-check"></i> SAFE
+                        </div>
+                        <div class="status-explanation" id="shield-explanation">
+                            AI proposed setpoints are within compliant redlines and biological envelopes.
+                        </div>
+                    </div>
+                    
+                    <!-- Redline Ranges Gauges -->
+                    <div class="card-glass redlines-card">
+                        <h3 class="card-title"><i class="fa-solid fa-triangle-exclamation"></i> Tier 1 Physiological Redlines</h3>
+                        <div class="redline-gauge-container">
+                            
+                            <!-- pH Gauge -->
+                            <div class="gauge-item">
+                                <span class="gauge-label">pH Level</span>
+                                <div class="gauge-bar-outer">
+                                    <div class="gauge-bar-danger-low"></div>
+                                    <div class="gauge-bar-safe"></div>
+                                    <div class="gauge-bar-danger-high"></div>
+                                    <div class="gauge-indicator" id="gauge-ind-pH" style="left: 50%;"></div>
+                                </div>
+                                <div class="gauge-bounds"><span>6.5 Limit</span><span>7.0 Target</span><span>7.5 Limit</span></div>
+                            </div>
+                            
+                            <!-- Temperature Gauge -->
+                            <div class="gauge-item">
+                                <span class="gauge-label">Temperature</span>
+                                <div class="gauge-bar-outer">
+                                    <div class="gauge-bar-danger-low"></div>
+                                    <div class="gauge-bar-safe" style="left: 20%; width: 60%;"></div>
+                                    <div class="gauge-bar-danger-high" style="left: 80%; width: 20%;"></div>
+                                    <div class="gauge-indicator" id="gauge-ind-temp" style="left: 50%;"></div>
+                                </div>
+                                <div class="gauge-bounds"><span>34.0°C Limit</span><span>37.0°C Target</span><span>40.0°C Limit</span></div>
+                            </div>
+                            
+                            <!-- Dissolved Oxygen Gauge -->
+                            <div class="gauge-item">
+                                <span class="gauge-label">Dissolved Oxygen (DO)</span>
+                                <div class="gauge-bar-outer">
+                                    <div class="gauge-bar-danger-low" style="width: 10%;"></div>
+                                    <div class="gauge-bar-safe" style="left: 10%; width: 90%;"></div>
+                                    <div class="gauge-indicator" id="gauge-ind-DO" style="left: 50%;"></div>
+                                </div>
+                                <div class="gauge-bounds"><span>10.0% Redline</span><span>50% Target</span><span>100% Saturation</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Active Override Logs -->
+                <div class="card-glass safety-log-card">
+                    <div class="log-card-header">
+                        <h3 class="card-title"><i class="fa-solid fa-list-check"></i> FDA-Compliant Event & Override Log</h3>
+                        <button id="btn-clear-logs" class="btn-small-danger">Clear Console</button>
+                    </div>
+                    <div class="log-table-container">
+                        <table class="log-table">
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Status</th>
+                                    <th>Proposed Action</th>
+                                    <th>Executed Action</th>
+                                    <th>Shield Justification</th>
+                                </tr>
+                            </thead>
+                            <tbody id="safety-log-body">
+                                <tr>
+                                    <td colspan="5" class="table-empty">No control overrides or breakthrough events recorded yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 3: DATASET ANALYST -->
+        <!-- ============================================================= -->
+        <section id="tab-dataset-analyst" class="tab-content">
+            <div class="analyst-grid">
+                
+                <!-- Left: Drag-and-drop Card -->
+                <div class="card-glass upload-card">
+                    <h3 class="card-title"><i class="fa-solid fa-file-csv"></i> Historical Data Ingestion</h3>
+                    
+                    <div class="drop-zone" id="drop-zone-uploader">
+                        <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                        <p class="drop-text-primary">Drag & Drop Industrial CSV File Here</p>
+                        <p class="drop-text-secondary">or click to browse local files</p>
+                        <input type="file" id="csv-file-input" accept=".csv" class="hidden-input">
+                    </div>
+                    
+                    <div class="upload-presets-section">
+                        <span class="preset-label">Or test with standard catalog files:</span>
+                        <div class="preset-buttons">
+                            <button class="btn-preset" data-preset="100_Batches_IndPenSim_V3">100_Batches_IndPenSim_V3.csv</button>
+                            <button class="btn-preset" data-preset="synthetic_test">synthetic_test_batch.csv</button>
+                        </div>
+                    </div>
+                    
+                    <div id="upload-status-indicator" class="upload-status hidden">
+                        <i class="fa-solid fa-spinner fa-spin"></i> Ingesting and auto-mapping columns...
+                    </div>
+                </div>
+                
+                <!-- Right: Interactive scorecard -->
+                <div class="card-glass score-card hidden" id="scorecard-container">
+                    <div class="scorecard-header">
+                        <h3 class="card-title"><i class="fa-solid fa-award"></i> Dataset Quality Assessment</h3>
+                        <span class="sc-filename" id="sc-filename">filename.csv</span>
+                    </div>
+                    
+                    <div class="scorecard-body">
+                        
+                        <!-- Core Grade display -->
+                        <div class="grade-section">
+                            <div class="grade-circle bg-glow-green" id="sc-grade-circle">A</div>
+                            <div class="grade-text">
+                                <span class="grade-score" id="sc-total-score">91.3 / 100</span>
+                                <span class="grade-title">Qualified for CQL Offline Training</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Breakdown Metrics Bars -->
+                        <div class="quality-bars-container">
+                            
+                            <!-- Variable Coverage -->
+                            <div class="q-bar-item">
+                                <div class="q-bar-header">
+                                    <span class="q-bar-title">Variable Coverage</span>
+                                    <span class="q-bar-val" id="sc-bar-cov">30.0 / 30</span>
+                                </div>
+                                <div class="q-bar-track"><div class="q-bar-fill" id="sc-fill-cov" style="width: 100%;"></div></div>
+                            </div>
+                            
+                            <!-- Completeness -->
+                            <div class="q-bar-item">
+                                <div class="q-bar-header">
+                                    <span class="q-bar-title">Completeness (Low Noise/Missing Ratio)</span>
+                                    <span class="q-bar-val" id="sc-bar-comp">24.5 / 25</span>
+                                </div>
+                                <div class="q-bar-track"><div class="q-bar-fill" id="sc-fill-comp" style="width: 98%;"></div></div>
+                            </div>
+                            
+                            <!-- Sampling Resolution -->
+                            <div class="q-bar-item">
+                                <div class="q-bar-header">
+                                    <span class="q-bar-title">Time Sampling Resolution (Target 5m)</span>
+                                    <span class="q-bar-val" id="sc-bar-res">14.0 / 15</span>
+                                </div>
+                                <div class="q-bar-track"><div class="q-bar-fill" id="sc-fill-res" style="width: 93%;"></div></div>
+                            </div>
+                            
+                            <!-- Data Length -->
+                            <div class="q-bar-item">
+                                <div class="q-bar-header">
+                                    <span class="q-bar-title">Cumulative Steps (Epoch Volume)</span>
+                                    <span class="q-bar-val" id="sc-bar-len">15.0 / 15</span>
+                                </div>
+                                <div class="q-bar-track"><div class="q-bar-fill" id="sc-fill-len" style="width: 100%;"></div></div>
+                            </div>
+                            
+                            <!-- Replay Compatibility -->
+                            <div class="q-bar-item">
+                                <div class="q-bar-header">
+                                    <span class="q-bar-title">Digital Twin Replay Compatibility</span>
+                                    <span class="q-bar-val" id="sc-bar-rep">14.8 / 15</span>
+                                </div>
+                                <div class="q-bar-track"><div class="q-bar-fill" id="sc-fill-rep" style="width: 99%;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="scorecard-footer" id="sc-variables-list">
+                        <strong>Auto-mapped variables:</strong> timestamp, biomass, glucose, product, DO, pH, feed_rate, agitation, airflow
+                    </div>
+                </div>
+                
+                <!-- Initial placeholder on right before upload -->
+                <div class="card-glass scorecard-placeholder" id="scorecard-placeholder">
+                    <i class="fa-solid fa-receipt placeholder-icon"></i>
+                    <p>Ingest a CSV data file on the left to see the auto-mapping schema and quality scorecard.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 4: DIAGNOSTICS & SYSTEM SPECS -->
+        <!-- ============================================================= -->
+        <section id="tab-diagnostics" class="tab-content">
+            <div class="diagnostics-grid">
+                
+                <!-- Python Stack Information Card -->
+                <div class="card-glass diag-card">
+                    <h3 class="card-title"><i class="fa-solid fa-gears"></i> AI7 Digital Intelligence Stack</h3>
+                    <table class="diag-table">
+                        <tbody>
+                            <tr>
+                                <td>Mechanistic Simulator</td>
+                                <td><code>bioreactor_v3_simulator.py</code> (Monod & Luedeking-Piret)</td>
+                            </tr>
+                            <tr>
+                                <td>Autonomous Data Pipeline</td>
+                                <td><code>/data_agent/</code> (Fuzzy Mapper, Resampler, Quality Grading)</td>
+                            </tr>
+                            <tr>
+                                <td>Offline Reinforcement Learning</td>
+                                <td><code>offline_agent.py</code> (Conservative Q-Learning - CQL)</td>
+                            </tr>
+                            <tr>
+                                <td>Dynamic Safety Shield</td>
+                                <td><code>safety_shield.py</code> (Redlines + Innovation Envelopes)</td>
+                            </tr>
+                            <tr>
+                                <td>Event Auditor</td>
+                                <td><code>audit_logger.py</code> (ISO/FDA-compliant event outputs)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Neural Network Parameters -->
+                <div class="card-glass diag-card">
+                    <h3 class="card-title"><i class="fa-solid fa-brain"></i> DQNAgentV3 Neural Network Specs</h3>
+                    <table class="diag-table">
+                        <tbody>
+                            <tr>
+                                <td>Deep Q-Network Architecture</td>
+                                <td>Double DQN (Policy Network & Target Network)</td>
+                            </tr>
+                            <tr>
+                                <td>Layers Configuration</td>
+                                <td>State Input (10) ➔ Linear (128) ➔ ReLU ➔ Linear (128) ➔ ReLU ➔ Actions (27)</td>
+                            </tr>
+                            <tr>
+                                <td>Execution Device</td>
+                                <td id="diag-execution-device">CPU (PyTorch Default Fallback)</td>
+                            </tr>
+                            <tr>
+                                <td>Active Model File</td>
+                                <td id="diag-model-file">None (Running in JS local sandbox simulation)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================= -->
+        <!-- TAB 5: GEMINI COPILOT -->
+        <!-- ============================================================= -->
+        <section id="tab-copilot" class="tab-content">
+            <div class="copilot-grid">
+                
+                <!-- Left: Gemini API Key Setup & Info -->
+                <div class="copilot-sidebar">
+                    <div class="card-glass copilot-settings-card">
+                        <h3 class="card-title"><i class="fa-solid fa-key"></i> Integration Key</h3>
+                        <p class="status-explanation">
+                            Configure your Google Gemini API Key to enable real-time bioprocess optimization advice and telemetry diagnostics.
+                        </p>
+                        <div class="settings-group">
+                            <label for="gemini-key-input">Gemini API Key</label>
+                            <div class="input-password-wrapper">
+                                <input type="password" id="gemini-key-input" class="settings-input" placeholder="AIzaSy...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-glass copilot-settings-card">
+                        <h3 class="card-title"><i class="fa-solid fa-circle-info"></i> How it works</h3>
+                        <p class="status-explanation" style="margin-bottom: 12px;">
+                            The copilot packages your bioreactor's live sensor state, process phase, and safety log overrides directly as context inside your requests to the Gemini API.
+                        </p>
+                        <p class="status-explanation">
+                            This provides situational reasoning, helping operators troubleshoot system anomalies and safety constraints.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Active Chat Area -->
+                <div class="card-glass copilot-chat-container">
+                    <div class="chat-header-bar">
+                        <h3><i class="fa-solid fa-robot"></i> AI7 Bioprocess Copilot</h3>
+                        <span class="chat-badge" id="chat-model-badge">gemini-1.5-flash</span>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages-box">
+                        <div class="chat-message ai">
+                            <div class="message-bubble">
+                                <p>Hello! I am your **AI7 Bioprocess Copilot**, powered by Google's Gemini models. I can read your live bioreactor telemetry, explain safety shield interventions, and suggest feeding policies.</p>
+                                <p>To start, please enter your Gemini API Key in the left panel!</p>
+                            </div>
+                            <div class="message-meta">Copilot • Just now</div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="chat-presets-bar">
+                            <button class="btn-quick-prompt" data-prompt="Analyze the current run stability and identify any stress factors.">Analyze run stability</button>
+                            <button class="btn-quick-prompt" data-prompt="What feed rate adjustments do you recommend for our current phase?">Suggest feeding strategy</button>
+                            <button class="btn-quick-prompt" data-prompt="Explain the physiological redlines configured in our Safety Shield.">Explain safety redlines</button>
+                        </div>
+                        <div class="chat-input-wrapper">
+                            <input type="text" id="copilot-chat-input" class="chat-input" placeholder="Ask Gemini about your bioreactor state...">
+                            <button id="btn-copilot-send" class="btn-send"><i class="fa-solid fa-paper-plane"></i> Send</button>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+
+    <!-- JS Core Engine -->
+    <script src="/bioreactor/app.js"></script>
+</body>
+</html>

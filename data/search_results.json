@@ -1,0 +1,308 @@
+[
+  {
+    "url": "https://github.com/joeweaver/ctb-floc-size-control-analysis",
+    "source": "github",
+    "title": "joeweaver/ctb-floc-size-control-analysis",
+    "description": "Analysis code and smaller datasets for the paper \"Controlling Aerobic Biological Floc Size using Couette Taylor Bioreactors\"",
+    "stars": 0,
+    "query": "bioreactor dataset"
+  },
+  {
+    "url": "https://github.com/Kimutaigibs/Tea-Fermentation-Dataset",
+    "source": "github",
+    "title": "Kimutaigibs/Tea-Fermentation-Dataset",
+    "description": "This is a dataset  Tea Fermentation Images",
+    "stars": 0,
+    "query": "fermentation dataset"
+  },
+  {
+    "url": "https://github.com/wakinluis/Fermentation-Dataset-Modelling",
+    "source": "github",
+    "title": "wakinluis/Fermentation-Dataset-Modelling",
+    "description": "",
+    "stars": 0,
+    "query": "fermentation dataset"
+  },
+  {
+    "url": "https://github.com/Hergelicious/ml-biohydrogen-dark-fermentation-dataset",
+    "source": "github",
+    "title": "Hergelicious/ml-biohydrogen-dark-fermentation-dataset",
+    "description": "A unified dataset of biohydrogen yields from various dark fermentation studies",
+    "stars": 0,
+    "query": "fermentation dataset"
+  },
+  {
+    "url": "https://github.com/BakerStack/datasets",
+    "source": "github",
+    "title": "BakerStack/datasets",
+    "description": "Time series datasets from fermentation experiments: CO2, temperature, humidity, volume and labels.",
+    "stars": 0,
+    "query": "fermentation dataset"
+  },
+  {
+    "url": "https://github.com/Ayesha-Nadeem7/Yeast_RNASeq_Toy_Dataset",
+    "source": "github",
+    "title": "Ayesha-Nadeem7/Yeast_RNASeq_Toy_Dataset",
+    "description": "Time-course RNA-Seq analysis of yeast fermentation using DESeq2 and GO enrichment (toy dataset)",
+    "stars": 0,
+    "query": "fermentation dataset"
+  },
+  {
+    "url": "https://github.com/biosustain/pseudobatch",
+    "source": "github",
+    "title": "biosustain/pseudobatch",
+    "description": "The Pseudobatch transformation is a method to easy analysis of measurement from a fed-batch fermentation process. After transformation, the data can be analysed as if it was obtained from a batch ferm",
+    "stars": 9,
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://github.com/JChonpca/AI_Fed_Batch_Fermentation",
+    "source": "github",
+    "title": "JChonpca/AI_Fed_Batch_Fermentation",
+    "description": "Artificial Intelligence Fed-batch Strategy Boost 1,3-propanediol Green Biosynthesis",
+    "stars": 3,
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://github.com/Siddibiddi/batch-vs-fed-fermentation",
+    "source": "github",
+    "title": "Siddibiddi/batch-vs-fed-fermentation",
+    "description": "Batch vs fed-batch fermentation modeling using Monod kinetics in Python",
+    "stars": 0,
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://github.com/Harish-uthravalli/fermenter_game",
+    "source": "github",
+    "title": "Harish-uthravalli/fermenter_game",
+    "description": "A fed Batch fermentation game where humans can controlled the feeding volume. ",
+    "stars": 0,
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://github.com/Mayank-Chopra/Analysis-of-Non-linear-dynamics-of-a-model-pertaining-to-ethanol-fed-batch-fermentation-on-MATLAB",
+    "source": "github",
+    "title": "Mayank-Chopra/Analysis-of-Non-linear-dynamics-of-a-model-pertaining-to-ethanol-fed-batch-fermentation-on-MATLAB",
+    "description": "",
+    "stars": 0,
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://github.com/ebalderasr/clonalyzer",
+    "source": "github",
+    "title": "ebalderasr/clonalyzer",
+    "description": "Clonalyzer: toolkit for analyzing growth, yields, and rates in mammalian cell cultures. Designed for CHO fed-batch but adaptable to any time-series data.",
+    "stars": 1,
+    "query": "cell culture time series"
+  },
+  {
+    "url": "https://github.com/gaoshengtao/mammary-microbiota-under-heat-stress",
+    "source": "github",
+    "title": "gaoshengtao/mammary-microbiota-under-heat-stress",
+    "description": "To elucidate the mechanisms underlying heat stress-induced mammary inflammation in dairy cows, we integrated proteomic analysis of blood from the mammary vein, time-series metagenomic analysis of milk",
+    "stars": 0,
+    "query": "cell culture time series"
+  },
+  {
+    "url": "https://github.com/StephanKaras/bioprocess-simulation-dataset-generator",
+    "source": "github",
+    "title": "StephanKaras/bioprocess-simulation-dataset-generator",
+    "description": "",
+    "stars": 0,
+    "query": "bioprocess dataset"
+  },
+  {
+    "url": "https://github.com/anigadfe/R-script-Real-time-biomass-estimation-in-high-density-yeast-fermentations-using-soft-sensor-modeling",
+    "source": "github",
+    "title": "anigadfe/R-script-Real-time-biomass-estimation-in-high-density-yeast-fermentations-using-soft-sensor-modeling",
+    "description": "Annotated R script (v2.9.5.2) implementing nested leave-one-batch-out cross-validation, parsimonious model selection, and generation of all manuscript figures and tables. Ensures full reproducibility ",
+    "stars": 0,
+    "query": "bioprocess dataset"
+  },
+  {
+    "url": "https://github.com/drflavioferreira/flowcyto",
+    "source": "github",
+    "title": "drflavioferreira/flowcyto",
+    "description": "This repository contains a set of R functions created to statistically treat and visualize flow cytometry. This work is part of a PhD project for the development of a high throughput bio-analytical me",
+    "stars": 0,
+    "query": "bioprocess dataset"
+  },
+  {
+    "url": "https://github.com/tlsgptj/bioreactor_csv",
+    "source": "github",
+    "title": "tlsgptj/bioreactor_csv",
+    "description": "생물반응기 CSV서버입니다. (redis + firebase + flutter의 혼종)",
+    "stars": 0,
+    "query": "bioreactor CSV"
+  },
+  {
+    "url": "https://github.com/Linda-Horianopoulos/Aerobic_fermentation_scripts",
+    "source": "github",
+    "title": "Linda-Horianopoulos/Aerobic_fermentation_scripts",
+    "description": "Code required to analyze yeast ExtraCellular Acidification Rate data ",
+    "stars": 0,
+    "query": "yeast fermentation data"
+  },
+  {
+    "url": "https://github.com/Javier-R-Ruiz/Thesis-Javier-Ruiz_Supplementary-Material",
+    "source": "github",
+    "title": "Javier-R-Ruiz/Thesis-Javier-Ruiz_Supplementary-Material",
+    "description": "RNA-seq data from wine yeast experiemental fermentation",
+    "stars": 0,
+    "query": "yeast fermentation data"
+  },
+  {
+    "url": "https://github.com/DavidGCooper/WY-MED15",
+    "source": "github",
+    "title": "DavidGCooper/WY-MED15",
+    "description": "Data and pathway analyses to accompany analysis of fermentation expression patterns of wine yeast MED15 alleles during grape juice fermentation.",
+    "stars": 0,
+    "query": "yeast fermentation data"
+  },
+  {
+    "url": "https://github.com/natalya-lavrenchuk/PLS-yeast-biomass-predictor",
+    "source": "github",
+    "title": "natalya-lavrenchuk/PLS-yeast-biomass-predictor",
+    "description": "Partial Least Squares (PLS) regression model to predict yeast biomass concentration from fermentation batch data. Historical process data collected under normal operating conditions was used for model",
+    "stars": 0,
+    "query": "yeast fermentation data"
+  },
+  {
+    "url": "https://zenodo.org/records/18934922",
+    "source": "zenodo",
+    "title": "Why Do You Contribute to Stack Overflow? Insights for Sustaining Knowledge Ecosystems in the Age of LLMs – Replication Package",
+    "description": "<p><span>This dataset supports the study <em>&ldquo;Why Do You Contribute to Stack Overflow? Insights for Sustaining Knowledge Ecosystems in the Age of LLMs&rdquo;</em>. It explores why software pract",
+    "doi": "10.5281/zenodo.18934922",
+    "file_urls": [
+      "https://zenodo.org/api/records/18934922/files/Replication Package.zip/content"
+    ],
+    "csv_files": [],
+    "query": "bioreactor dataset"
+  },
+  {
+    "url": "https://zenodo.org/records/18934830",
+    "source": "zenodo",
+    "title": "Source Data Schaer et al., 2026, Neuropsychopharmacology",
+    "description": "<p>The source data correspond to the dataset reported in Schaer et al. (2026), published in <em>Neuropsychopharmacology</em>.</p>",
+    "doi": "10.5281/zenodo.18934830",
+    "file_urls": [
+      "https://zenodo.org/api/records/18934830/files/Source Data.xlsx/content"
+    ],
+    "csv_files": [],
+    "query": "bioreactor dataset"
+  },
+  {
+    "url": "https://zenodo.org/records/18934627",
+    "source": "zenodo",
+    "title": "SchNarc Databases for Molecular Motor Photoisomerization",
+    "description": "<p># SchNarc Databases for Molecular Motor Photoisomerization</p>\n<p>This repository provides the SchNarc `.db` datasets used in our study of machine-learning-accelerated nonadiabatic dynamics and vib",
+    "doi": "10.5281/zenodo.18934627",
+    "file_urls": [],
+    "csv_files": [],
+    "query": "bioreactor dataset"
+  },
+  {
+    "url": "https://zenodo.org/records/18925414",
+    "source": "zenodo",
+    "title": "Navigating the Disagreement Space Navigating the Disagreement Space: A Case Study on Persistent YouTube Users' Interactions in Immigration-Related Discussions",
+    "description": "<p>This is the dataset employed for the paper \"Navigating the Disagreement Space]{Navigating the Disagreement Space: A Case Study on Persistent YouTube Users&rsquo; Interactions in Immigration-Related",
+    "doi": "10.1145/3795766.3799757",
+    "file_urls": [],
+    "csv_files": [],
+    "query": "bioreactor dataset"
+  },
+  {
+    "url": "https://zenodo.org/records/18934288",
+    "source": "zenodo",
+    "title": "Dataset for Landslide Susceptibility Assessment Based on SAR Vegetation Index Temporal Stability in the Lijiang River Basin",
+    "description": "<p>This dataset supports the study titled&nbsp;<br>\"Application of a Negative Sample Sampling Strategy Based on SAR Vegetation Index Temporal Stability in Landslide Susceptibility Assessment\".</p>\n<p>",
+    "doi": "10.5281/zenodo.18934288",
+    "file_urls": [
+      "https://zenodo.org/api/records/18934288/files/Landslide_susceptibility_dataset_Lijiang_River_Basin.zip/content"
+    ],
+    "csv_files": [],
+    "query": "bioreactor dataset"
+  },
+  {
+    "url": "https://zenodo.org/records/18928349",
+    "source": "zenodo",
+    "title": "GC-IMS Measurements of Synthetic and Human Urine for Quantitative VOC Analysis and Surrogate-Matrix Calibration",
+    "description": "<p><span lang=\"EN-US\">This dataset contains gas chromatography&ndash;ion mobility spectrometry (GC-IMS) measurements acquired from synthetic urine, pooled human urine, and individual urine samples.</s",
+    "doi": "10.5281/zenodo.18928349",
+    "file_urls": [
+      "https://zenodo.org/api/records/18928349/files/Surrogate_Matrix_Calibration_GCIMS_Urine.zip/content"
+    ],
+    "csv_files": [],
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://zenodo.org/records/18924931",
+    "source": "zenodo",
+    "title": "Experimental dataset on biomass, protein, and astaxanthin production by the mutant yeast Phaffia rhodozyma AEC3/9 in flask and bioreactor cultivation",
+    "description": "<p><span>This dataset contains experimental results from flask and bioreactor cultivation of the mutant yeast strain Phaffia rhodozyma AEC3/9 used for biomass and protein production studies.<br>The da",
+    "doi": "10.5281/zenodo.18924931",
+    "file_urls": [],
+    "csv_files": [],
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://zenodo.org/records/18911550",
+    "source": "zenodo",
+    "title": "Repeated GC-IMS Measurements of Pooled Urine for Orthogonal Projection-Based Signal Correction",
+    "description": "<p>This dataset contains repeated gas chromatography&ndash;ion mobility spectrometry (GC-IMS) measurements acquired from a pooled human urine sample. The data were generated to investigate signal inst",
+    "doi": "10.5281/zenodo.18911550",
+    "file_urls": [
+      "https://zenodo.org/api/records/18911550/files/Orthogonal_Correction_GCIMS_Urine_Pool.zip/content"
+    ],
+    "csv_files": [],
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://zenodo.org/records/18892817",
+    "source": "zenodo",
+    "title": "ExplainTS: A Benchmark Suite for Reproducible Time-Series XAI Research",
+    "description": "<h2>Collection of Time-Series Classification Datasets with Pretrained DL Models and Local Post-hoc Explainers (SHAP, LIME, Anchor &amp; PHAR)</h2>\n<p>Precomputed bundle of post-hoc explanations and bl",
+    "doi": "10.5281/zenodo.18892817",
+    "file_urls": [
+      "https://zenodo.org/api/records/18892817/files/train_test.zip/content",
+      "https://zenodo.org/api/records/18892817/files/anchor.zip/content",
+      "https://zenodo.org/api/records/18892817/files/lime.zip/content",
+      "https://zenodo.org/api/records/18892817/files/shap.zip/content",
+      "https://zenodo.org/api/records/18892817/files/models.zip/content"
+    ],
+    "csv_files": [],
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://zenodo.org/records/18861668",
+    "source": "zenodo",
+    "title": "Modified annotations to the 3D2Cut Dataset",
+    "description": "<p>This dataset corresponds to a modified version of the annotations performed on a batch of the frames from the 3D2Cut Single Guyot Dataset by J&eacute;rome Corre from the Idiap Research Institute.</",
+    "doi": "10.5281/zenodo.18861668",
+    "file_urls": [],
+    "csv_files": [],
+    "query": "fed batch fermentation"
+  },
+  {
+    "url": "https://zenodo.org/records/18934962",
+    "source": "zenodo",
+    "title": "Data from: Inter-judge variability in scoring at the world baton twirling championships",
+    "description": "",
+    "doi": "10.5281/zenodo.18934962",
+    "file_urls": [
+      "https://zenodo.org/api/records/18934962/files/baton_dataset_2026Jan3_R1.xlsx/content"
+    ],
+    "csv_files": [],
+    "query": "yeast fermentation data"
+  },
+  {
+    "url": "https://zenodo.org/records/18825477",
+    "source": "zenodo",
+    "title": "Tumor Immune Microenvironment Remodeling Predicts Response to Checkpoint Inhibitor Therapy",
+    "description": "<p>This repository contains processed single-cell RNA-seq and spatial transcriptomics data supporting the analyses presented in the manuscript.&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>\n<p>Files:&nbsp; &n",
+    "doi": "10.5281/zenodo.18825477",
+    "file_urls": [],
+    "csv_files": [],
+    "query": "yeast fermentation data"
+  }
+]

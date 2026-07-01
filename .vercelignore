@@ -1,0 +1,22 @@
+# Ignore Node.js build cache and dependencies
+node_modules
+.next
+.next-env.d.ts
+
+# Ignore Python backend code, environment and datasets
+data/
+__pycache__/
+*.py
+*.pyc
+*.pth
+*.pkl
+/*.png
+/*.pdf
+env/
+requirements.txt
+Dockerfile
+dataset_quality_report.csv
+datasets_catalog.json
+
+# Ignore local config
+.env.local

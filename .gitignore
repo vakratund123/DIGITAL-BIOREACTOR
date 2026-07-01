@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.env
+
+# AI7 Digital Bioreactor Specific
+# DO NOT PUSH RAW DATA (Security/Privacy)
+data/raw/
+data/processed/
+data/audits/
+
+# DO NOT PUSH LARGE MODELS (Save to LFS/Cloud instead)
+data/*.pth
+*.pth
+data/*.pkl
+*.pkl
+
+# Logs and outputs
+main_agent_log.txt
+datasets_catalog.json
+dataset_quality_report.csv
+*.png
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.vercel
+
+# Node / Next.js
+node_modules/
+.next/
+out/
