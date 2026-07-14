@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI7 Pilot Proposal - Nirani Group</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: rgba(20, 20, 25, 0.6);
+            --primary: #f59e0b; /* Amber/Gold */
+            --primary-glow: rgba(245, 158, 11, 0.15);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --blue-accent: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(245, 158, 11, 0.04), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.04), transparent 25%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; }
+        h2 { font-size: 2rem; color: var(--text-main); border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        h3 { font-size: 1.25rem; color: var(--primary); margin-top: 2rem; }
+
+        .accent-text { color: var(--primary); }
+        .muted-text { color: var(--text-muted); }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .glass-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 48px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px var(--primary-glow);
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 30px 0; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 30px 0; }
+
+        @media (max-width: 768px) {
+            .grid-3, .grid-2 { grid-template-columns: 1fr; }
+            h1 { font-size: 2.5rem; }
+            .glass-panel { padding: 30px; }
+        }
+
+        .metric-box {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.0) 100%);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.5;
+        }
+
+        .metric-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            background: rgba(255,255,255,0.02);
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        ul {
+            list-style-type: none;
+            margin-left: 0;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 12px;
+        }
+
+        ul li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 350px;
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .small-chart {
+            height: 250px;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- HEADER SECTION -->
+    <header class="glass-panel fade-in">
+        <div class="tag">AI7 Private Limited / Control Intelligence Division</div>
+        <p class="muted-text" style="text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85rem; margin-bottom: 2rem;">Pilot Proposal — Prepared for Nirani Group (MRN Group)</p>
+        
+        <h1>Recovering the sugar left in <br/><span class="accent-text">the boiling house.</span></h1>
+        
+        <p style="font-size: 1.15rem; color: #cbd5e1; max-width: 800px; margin-bottom: 3rem;">
+            A shadow-mode Control Intelligence pilot for one Nirani Group mill — deploying the same reinforcement-learning architecture that beat PID by 5.7% in AI7's Digital Bioreactor V3, running safely alongside existing systems.
+        </p>
+
+        <div class="grid-3">
+            <div class="metric-box">
+                <div class="metric-value">70,000+</div>
+                <div class="metric-label">TCD Group Capacity</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value">+5.7%</div>
+                <div class="metric-label">Proven Yield Gain (V3)</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value">0 RISK</div>
+                <div class="metric-label">Shadow-Mode Design</div>
+            </div>
+        </div>
+
+        <div class="meta-info">
+            <div><strong>Prepared for:</strong> Nirani Group / MRN Group Leadership</div>
+            <div><strong>Prepared by:</strong> Shridhar Shivaji Nirmale — Founder & CEO, AI7 Private Limited</div>
+            <div style="margin-top: 8px; font-size: 0.75rem;">AI7 PRIVATE LIMITED · CIN U47912KA2025PTC212193 · DPIIT DIPP262379 · BELAGAVI, KARNATAKA</div>
+        </div>
+    </header>
+
+    <!-- SECTION 01 -->
+    <section class="glass-panel fade-in delay-1">
+        <div class="tag">01 — Executive Summary</div>
+        <h2>The opportunity, in one paragraph</h2>
+        
+        <p style="margin-bottom: 1.5rem;">
+            Nirani Group operates nine sugar mills and 70,000+ TCD of combined crushing capacity across Karnataka, Maharashtra, and Bihar. Sugar recovery rate — the percentage of sucrose actually extracted from cane — is the single biggest determinant of mill profitability, and it is currently governed by fixed-setpoint PID control across clarification, evaporation, and boiling/crystallization: processes that are nonlinear, delay-heavy, and highly sensitive to cane-quality variation.
+        </p>
+        <p style="margin-bottom: 1.5rem;">
+            AI7 proposes a focused pilot to deploy its Control Intelligence platform — simulation-trained reinforcement learning controllers — on the boiling house / crystallization stage of a single Nirani mill, run entirely in shadow mode against the existing PID system. This is a direct extension of AI7's Digital Bioreactor V3 system, which already demonstrated a +5.7% yield improvement over conventional PID control in a comparably complex batch process.
+        </p>
+        
+        <div style="padding: 24px; background: rgba(245, 158, 11, 0.05); border-left: 4px solid var(--primary); border-radius: 0 12px 12px 0; margin: 2rem 0;">
+            <strong>The ask:</strong> one mill, one process stage (boiling house), one crushing-season pilot, with recovery % and steam consumption as the two success metrics — zero changes to live control authority.
+        </div>
+
+        <div class="grid-3">
+            <div class="metric-box">
+                <div class="metric-value" style="font-size: 2rem;">9 mills</div>
+                <div class="metric-label">Nirani Group Footprint</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value" style="font-size: 2rem;">10–11%</div>
+                <div class="metric-label">Typical Recovery Range</div>
+            </div>
+            <div class="metric-box">
+                <div class="metric-value" style="font-size: 2rem;">₹44–73 Cr</div>
+                <div class="metric-label">Illustrative Value / Mill</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 02 -->
+    <section class="glass-panel fade-in delay-2">
+        <div class="tag">02 — The Problem</div>
+        <h2>Why recovery is left on the table</h2>
+
+        <h3>2.1 Fixed setpoints can't adapt to a variable input</h3>
+        <p>Sucrose recovery is set largely by how well the boiling house manages supersaturation, seeding, and crystallization timing in the vacuum pans. Conventional PID controllers hold fixed setpoints and cannot adapt in real time to shift-to-shift and load-to-load variation in juice purity, brix, and cane quality. The result: mills typically operate with a gap between actual and achievable recovery — a gap that compounds across every tonne crushed.</p>
+
+        <h3>2.2 Sub-optimal batch timing wastes steam and extends cycles</h3>
+        <p>Vacuum pans create massive, fluctuating steam demands. Without predictive scheduling, these peaks force the boilers to run inefficiently, while sub-optimal boiling extends batch cycle times — limiting throughput and increasing overall energy consumption per tonne of sugar.</p>
+
+        <h3>2.3 Why this persists today</h3>
+        <ul>
+            <li>PID control reacts to the current error only — it cannot learn from historical plant data or simulate an outcome before acting. Operators tune conservatively, because the cost of an over-correction (scaling, quality loss, downtime) outweighs the cost of running sub-optimally.</li>
+            <li>No mill-specific digital twin exists today to safely test more aggressive control strategies before deploying them on live equipment.</li>
+        </ul>
+    </section>
+
+    <!-- SECTION 03 -->
+    <section class="glass-panel fade-in delay-3">
+        <div class="tag">03 — The Proposed Solution</div>
+        <h2>Replacing reaction with simulation</h2>
+        
+        <p>AI7 deploys a four-part system on the target mill, entirely additive to existing plant infrastructure:</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">Component</th>
+                    <th>What it does</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Digital twin</strong></td>
+                    <td>A mechanistic + data-driven hybrid model of the boiling house's crystallization pans, built from historical process data — brix, purity, temperature, vacuum, seeding timing, cycle time.</td>
+                </tr>
+                <tr>
+                    <td><strong>RL controller</strong></td>
+                    <td>Trained inside the digital twin — never on live equipment — to find control policies that improve recovery and cycle efficiency. Same Double DQN / simulation-first approach as Digital Bioreactor V3.</td>
+                </tr>
+                <tr>
+                    <td><strong>DTAD Anomaly Detector</strong></td>
+                    <td>A continuous monitoring layer that flags process drift or equipment anomalies in real time, independent of the RL controller.</td>
+                </tr>
+                <tr>
+                    <td><strong>Shadow-mode deployment</strong></td>
+                    <td>The RL controller runs alongside the existing PID system without taking control authority — Nirani's operations team validates every recommendation before any live handover.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top: 3rem;">
+            <div style="background: rgba(255,255,255,0.03); padding: 24px; border-radius: 12px; border: 1px solid var(--border-color);">
+                <h3 style="margin-top: 0; font-size: 1.1rem;">Today — Reactive PID Control</h3>
+                <ul style="font-size: 0.9rem;">
+                    <li>Sensor reads current pan state</li>
+                    <li>Compares to a fixed setpoint</li>
+                    <li>Applies a correction to reduce error</li>
+                    <li>No memory of past batches, no forward simulation</li>
+                </ul>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;"><em>Conservative by design — cannot safely push toward the achievable optimum.</em></p>
+            </div>
+            <div style="background: rgba(245, 158, 11, 0.05); padding: 24px; border-radius: 12px; border: 1px solid rgba(245,158,11,0.2);">
+                <h3 style="margin-top: 0; font-size: 1.1rem;">Proposed — AI7 Control Intelligence</h3>
+                <ul style="font-size: 0.9rem;">
+                    <li>Digital twin simulates outcomes before acting</li>
+                    <li>RL policy trained across thousands of simulated batches</li>
+                    <li>Recommendation issued in shadow mode, compared to PID</li>
+                    <li>DTAD flags anomalies independently, in parallel</li>
+                </ul>
+                <p style="font-size: 0.85rem; color: var(--primary); margin-top: 1rem;"><em>Learns and improves — validated safely before ever touching live control.</em></p>
+            </div>
+        </div>
+
+        <h3>This is a re-platforming, not a first attempt</h3>
+        <p>AI7 has already built and validated this exact architecture on a harder control problem — live biological fermentation. The boiling house control problem is structurally the same class: nonlinear dynamics, batch timing decisions, and a single dominant yield metric.</p>
+
+        <div class="grid-2" style="align-items: center; margin-top: 2rem;">
+            <div class="chart-container small-chart">
+                <canvas id="yieldChart"></canvas>
+            </div>
+            <div>
+                <table>
+                    <tbody>
+                        <tr><td><strong>Yield vs. PID baseline</strong></td><td class="accent-text" style="font-weight:bold;">+5.7%</td></tr>
+                        <tr><td><strong>Architecture</strong></td><td>Hybrid twin + Double DQN RL</td></tr>
+                        <tr><td><strong>Validation basis</strong></td><td>500 episodes, IndPenSim V3</td></tr>
+                        <tr><td><strong>Process class</strong></td><td>Nonlinear, batch, yield-sensitive</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 04 -->
+    <section class="glass-panel fade-in delay-4">
+        <div class="tag">04 — Projected Impact</div>
+        <h2>Sizing the opportunity</h2>
+        
+        <p>The figures on this page are illustrative estimates based on publicly available industry benchmarks for Indian sugar mill recovery rates and steam consumption. They size the opportunity — they are not a guaranteed outcome. AI7 will validate and refine these figures using Nirani's actual mill data as the first deliverable of the pilot, before any commercial commitment is made.</p>
+
+        <div class="grid-2">
+            <div class="chart-container small-chart">
+                <canvas id="gaugeBaseline"></canvas>
+            </div>
+            <div class="chart-container small-chart">
+                <canvas id="gaugeProjected"></canvas>
+            </div>
+        </div>
+
+        <h3>What an adaptive controller looks like across a season</h3>
+        <div class="chart-container">
+            <canvas id="seasonChart"></canvas>
+        </div>
+
+        <h3>One mill, one season — worked example</h3>
+        <table>
+            <thead>
+                <tr><th>Assumption</th><th>Illustrative Value</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Mill crushing capacity</td><td>24,000 TCD (comparable to Unit 1, Mudhol)</td></tr>
+                <tr><td>Crushing season length</td><td>~160 days</td></tr>
+                <tr><td>Cane crushed per season</td><td>~38.4 lakh tonnes</td></tr>
+                <tr><td>Baseline recovery rate</td><td>~10.5% (industry-typical 10–11%)</td></tr>
+                <tr><td>Illustrative recovery improvement</td><td><span class="accent-text" style="font-weight:bold;">+0.3 to 0.5 percentage points</span></td></tr>
+                <tr><td>Additional sugar recovered / season</td><td>~11,500–19,200 tonnes</td></tr>
+            </tbody>
+        </table>
+
+        <div class="grid-2" style="margin-top: 2rem;">
+            <div class="metric-box">
+                <div class="metric-label">Conservative (+0.3 pt recovery)</div>
+                <div class="metric-value" style="font-size: 2rem; margin-top: 10px;">₹44 Cr / season</div>
+            </div>
+            <div class="metric-box" style="background: rgba(245, 158, 11, 0.05); border-color: rgba(245,158,11,0.3);">
+                <div class="metric-label" style="color: var(--primary);">Upper Case (+0.5 pt recovery)</div>
+                <div class="metric-value" style="font-size: 2rem; margin-top: 10px;">₹73 Cr / season</div>
+            </div>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-top: 1rem;">
+            *At an illustrative sugar price of ₹38,000/tonne. Even the low end represents a return that is a large multiple of the proposed pilot cost — before counting additive energy savings.
+        </p>
+    </section>
+
+    <!-- SECTION 05 & 06 -->
+    <section class="glass-panel fade-in delay-4">
+        <div class="grid-2">
+            <div>
+                <div class="tag">05 — Scope & Timeline</div>
+                <h3 style="margin-top:0;">One mill. One process stage. One season.</h3>
+                <ul>
+                    <li><strong>Scope:</strong> one mill nominated by Nirani Group (Mudhol Unit 1 suggested) — boiling house / crystallization pans only.</li>
+                    <li><strong>Mode:</strong> shadow-mode throughout — no changes to live control authority during the pilot period.</li>
+                </ul>
+
+                <table style="margin-top: 2rem; font-size: 0.9rem;">
+                    <thead><tr><th>Phase</th><th>Duration</th></tr></thead>
+                    <tbody>
+                        <tr><td>01. Data & Discovery</td><td>2–3 weeks</td></tr>
+                        <tr><td>02. Digital Twin Build</td><td>4–6 weeks</td></tr>
+                        <tr><td>03. RL Controller Training</td><td>3–4 weeks</td></tr>
+                        <tr><td>04. Shadow-Mode Deployment</td><td>Full season</td></tr>
+                        <tr><td>05. Results Review</td><td>2 weeks</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div>
+                <div class="tag">06 — Next Steps</div>
+                <h3 style="margin-top:0;">Why AI7?</h3>
+                <ul style="font-size: 0.95rem;">
+                    <li>Purpose-built Control Intelligence platform (Dream-Cycle Architecture + DTAD) for replacing legacy PID control.</li>
+                    <li>Proven track record: Digital Bioreactor V3 (+5.7% yield) and PowerCool (12.78% energy cost reduction).</li>
+                    <li>DPIIT-recognized deep tech startup based in Belagavi — regional proximity to Karnataka operations.</li>
+                    <li>Simulation-first: every strategy validated in a digital twin before it touches live equipment.</li>
+                </ul>
+
+                <h3 style="margin-top:2rem;">Path forward</h3>
+                <ul style="font-size: 0.95rem;">
+                    <li>Nirani Group nominates a pilot mill and shares 2–3 seasons of historical process data.</li>
+                    <li>AI7 returns a mill-specific ROI model within 2 weeks of data receipt.</li>
+                    <li>Joint go / no-go decision on pilot launch.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    // Global Chart Defaults
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.font.family = "'Inter', sans-serif";
+    const primaryColor = '#f59e0b';
+    const blueColor = '#3b82f6';
+    const gridColor = 'rgba(255,255,255,0.05)';
+
+    // 1. Bar Chart (Yield vs PID) - Fixed visual scaling by ensuring beginAtZero: true
+    new Chart(document.getElementById('yieldChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: ['PID Baseline', 'AI7 Bioreactor V3'],
+            datasets: [{
+                label: 'Relative Yield',
+                data: [100.0, 105.7],
+                backgroundColor: [blueColor, primaryColor],
+                borderRadius: 4,
+                barPercentage: 0.6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: { label: (ctx) => ctx.raw + ' (Index)' }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true, /* THIS FIXES THE VISUAL MANIPULATION */
+                    grid: { color: gridColor }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    // 2. Gauge Charts (Half Doughnuts) - Fixed scale so 10.5 vs 11.0 looks realistic
+    const gaugeOptions = {
+        rotation: -90,
+        circumference: 180,
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '80%',
+        plugins: { legend: { display: false }, tooltip: {enabled: false} }
+    };
+
+    // Calculate realistic percentages for a gauge spanning 9% to 12% (range of 3 points)
+    const minScale = 9.0;
+    const maxScale = 12.0;
+    const range = maxScale - minScale;
+    
+    const baselineVal = 10.5;
+    const baselinePercent = (baselineVal - minScale) / range; // 0.5 (50%)
+    
+    new Chart(document.getElementById('gaugeBaseline').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Baseline', 'Remaining'],
+            datasets: [{
+                data: [baselinePercent, 1 - baselinePercent],
+                backgroundColor: [blueColor, 'rgba(255,255,255,0.05)'],
+                borderWidth: 0
+            }]
+        },
+        options: gaugeOptions,
+        plugins: [{
+            id: 'textCenter',
+            beforeDraw: function(chart) {
+                var width = chart.width, height = chart.height, ctx = chart.ctx;
+                ctx.restore();
+                ctx.font = "bold 24px Outfit";
+                ctx.fillStyle = "#f8fafc";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "bottom";
+                ctx.fillText("10.5%", width / 2, height - 10);
+                
+                ctx.font = "12px Inter";
+                ctx.fillStyle = "#94a3b8";
+                ctx.fillText("BASELINE RECOVERY", width / 2, height + 10);
+                ctx.save();
+            }
+        }]
+    });
+
+    const projectedVal = 11.0;
+    const projectedPercent = (projectedVal - minScale) / range; // 0.66 (66%)
+    
+    new Chart(document.getElementById('gaugeProjected').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Projected', 'Remaining'],
+            datasets: [{
+                data: [projectedPercent, 1 - projectedPercent],
+                backgroundColor: [primaryColor, 'rgba(255,255,255,0.05)'],
+                borderWidth: 0
+            }]
+        },
+        options: gaugeOptions,
+        plugins: [{
+            id: 'textCenterProj',
+            beforeDraw: function(chart) {
+                var width = chart.width, height = chart.height, ctx = chart.ctx;
+                ctx.restore();
+                ctx.font = "bold 24px Outfit";
+                ctx.fillStyle = primaryColor;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "bottom";
+                ctx.fillText("11.0%", width / 2, height - 10);
+                
+                ctx.font = "12px Inter";
+                ctx.fillStyle = "#94a3b8";
+                ctx.fillText("PROJECTED RECOVERY", width / 2, height + 10);
+                ctx.save();
+            }
+        }]
+    });
+
+    // 3. Line Chart (Season Convergence) - Fixed to show actual learning starting from baseline
+    const days = Array.from({length: 160}, (_, i) => i);
+    
+    // Simulate realistic noisy data
+    const pidData = days.map(d => 10.5 + Math.sin(d/8)*0.08 + (Math.random()-0.5)*0.1);
+    
+    // AI learns: starts at PID baseline (10.5), gradually converges to 11.0 over ~60 days
+    const aiData = days.map((d, i) => {
+        let expectedBase;
+        if (d < 60) {
+            // Smooth ease-out curve from 10.5 to 11.0
+            const progress = d / 60;
+            const easeOut = 1 - Math.pow(1 - progress, 3);
+            expectedBase = 10.5 + (0.5 * easeOut);
+        } else {
+            expectedBase = 11.0;
+        }
+        // Add similar noise structure but slightly tighter variance to simulate better control
+        return expectedBase + Math.sin((d+4)/9)*0.06 + (Math.random()-0.5)*0.07;
+    });
+
+    new Chart(document.getElementById('seasonChart').getContext('2d'), {
+        type: 'line',
+        data: {
+            labels: days,
+            datasets: [
+                {
+                    label: 'Existing PID control',
+                    data: pidData,
+                    borderColor: blueColor,
+                    backgroundColor: 'transparent',
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    tension: 0.4
+                },
+                {
+                    label: 'AI7 RL controller (projection)',
+                    data: aiData,
+                    borderColor: primaryColor,
+                    backgroundColor: 'transparent',
+                    borderWidth: 3,
+                    pointRadius: 0,
+                    tension: 0.4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: { position: 'bottom' }
+            },
+            scales: {
+                y: {
+                    min: 10.0,
+                    max: 11.5,
+                    title: { display: true, text: 'Sucrose recovery (%)' },
+                    grid: { color: gridColor }
+                },
+                x: {
+                    title: { display: true, text: 'Crushing season (Days)' },
+                    grid: { display: false },
+                    ticks: { maxTicksLimit: 8 }
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

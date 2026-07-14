@@ -1,7 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/bioreactor",
+        destination: "/bioreactor/index.html",
+        permanent: false,
+      },
+      {
+        source: "/bioreactor/",
+        destination: "/bioreactor/index.html",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
